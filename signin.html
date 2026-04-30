@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIEF.MARKET — account</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Double:wght@100..900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="signin.css" />
+</head>
+
+<body>
+  <main class="page">
+
+    <nav class="nav">
+      <a href="index.html">GRIEF.MARKET</a>
+      <span>·</span>
+      <a href="market.html">market</a>
+      <span>·</span>
+      <a href="sell.html">sell</a>
+      <span>·</span>
+      <a href="wallet.html">wallet</a>
+      <span>·</span>
+      <a class="active" href="signin.html">account</a>
+      <span>·</span>
+    </nav>
+
+    <!-- not signed in -->
+    <section class="signin-center" id="view-signin">
+      <p class="signin-eyebrow">enter as</p>
+      <h1 class="signin-heading">anonymous<br>holder</h1>
+      <form id="signin-form" class="signin-form">
+        <input id="anon-name" type="text" autocomplete="off" placeholder="choose a name" />
+        <button type="submit">enter →</button>
+      </form>
+      <p class="signin-note">your identity stays inside this browser.</p>
+    </section>
+
+    <!-- signed in: account dashboard -->
+    <section class="account-view" id="view-account" style="display:none">
+
+      <div class="account-header">
+        <div>
+          <p class="account-eyebrow">signed in as</p>
+          <h1 class="account-name" id="account-name">—</h1>
+        </div>
+        <div class="account-coins">
+          <span class="account-coins-num" id="account-coins">◎ 0</span>
+          <span class="account-coins-label">coins</span>
+        </div>
+      </div>
+
+      <div class="activity-divider"></div>
+
+      <p class="activity-heading">activity log</p>
+
+      <ul class="activity-list" id="activity-list"></ul>
+
+      <button class="signout-btn" id="signout-btn">sign out</button>
+
+    </section>
+
+    <footer class="footer">
+      <div class="ticker-track">
+        <span>find something to read · offer something of yours · </span>
+        <span aria-hidden="true">find something to read · offer something of yours · </span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="signin.js"></script>
+</body>
+</html>

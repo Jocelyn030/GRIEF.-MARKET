@@ -1,0 +1,390 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #756766;
+  font-family: "Bitcount Prop Double", monospace;
+  color: #ffedb7;
+  cursor: none;
+}
+
+#cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 80px; height: 80px;
+  pointer-events: none;
+  z-index: 9999;
+}
+#cursor svg { width: 100%; height: 100%; filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.4)); }
+
+/* ── nav ── */
+.nav {
+  position: fixed;
+  top: 20px; left: 28px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  display: flex; gap: 10px; align-items: center;
+  z-index: 300;
+}
+.nav a { color: #ffedb7; text-decoration: none; font-weight: 400; }
+.nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── hero section (full viewport) ── */
+.wallet-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 120px 82px 96px;
+}
+
+.wallet-shell {
+  width: min(1240px, calc(100vw - 230px));
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: minmax(520px, 0.95fr) minmax(340px, 0.68fr);
+  gap: 46px;
+  align-items: center;
+}
+
+.wallet-stage {
+  position: relative;
+  min-height: 560px;
+  border-radius: 40px;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(255,237,183,0.24), transparent 30%),
+    linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 28px 70px rgba(0,0,0,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wallet-kicker {
+  position: absolute;
+  top: 32px;
+  left: 42px;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffedb7;
+}
+
+.wallet-stack {
+  position: relative;
+  width: 430px;
+  height: 430px;
+  transform: translateY(28px);
+}
+
+.wallet-back {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 1;
+  width: 430px;
+  height: 330px;
+  transform: translateX(-50%);
+  border-radius: 30px 30px 66px 66px;
+  background: linear-gradient(180deg, #25401e 0%, #142b10 100%);
+  box-shadow: 0 32px 58px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.wallet-back::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 28px;
+  height: 170px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0));
+}
+
+.wallet-card {
+  position: absolute;
+  left: 50%;
+  width: 300px;
+  height: 124px;
+  border: none;
+  border-radius: 20px 20px 12px 12px;
+  padding: 20px 24px 16px;
+  font-family: "Bitcount Prop Double", monospace;
+  text-align: left;
+  cursor: none;
+  box-shadow: 0 16px 30px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35);
+  transform: translateX(-50%);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.wallet-card:hover,
+.wallet-card.active {
+  transform: translateX(-50%) translateY(-42px);
+  z-index: 9;
+  box-shadow: 0 28px 44px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.42);
+  filter: saturate(1.08);
+}
+
+.wallet-card.balance {
+  top: 34px;
+  z-index: 4;
+  background: linear-gradient(180deg, #f5f0b0 0%, #efe68a 100%);
+  color: #786010;
+}
+
+.wallet-card.spent {
+  top: 90px;
+  z-index: 5;
+  background: linear-gradient(180deg, #f5ccd8 0%, #efb5c8 100%);
+  color: #8a3050;
+}
+
+.wallet-card.received {
+  top: 146px;
+  z-index: 6;
+  height: 158px;
+  background: linear-gradient(180deg, #c0d8f0 0%, #a8c8ec 100%);
+  color: #205080;
+}
+
+.card-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  opacity: 0.78;
+}
+
+.card-value {
+  display: block;
+  margin-top: 14px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.wallet-front {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 10;
+  width: 390px;
+  height: 190px;
+  transform: translateX(-50%);
+  border-radius: 22px 22px 58px 58px;
+  background: linear-gradient(180deg, #1f3818 0%, #13290f 100%);
+  box-shadow: 0 26px 48px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wallet-front::before {
+  content: "";
+  position: absolute;
+  inset: 18px 18px 14px;
+  border: 2px dashed rgba(255,237,183,0.18);
+  border-top-color: rgba(255,237,183,0.09);
+  border-radius: 16px 16px 48px 48px;
+}
+
+.wallet-front::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 0;
+  height: 78px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+  border-radius: 0 0 48% 48%;
+}
+
+.pocket-stars {
+  position: relative;
+  z-index: 1;
+  margin: 50px 0 0;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 10px;
+  color: rgba(255,237,183,0.44);
+}
+
+.pocket-label {
+  position: relative;
+  z-index: 1;
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: rgba(255,237,183,0.34);
+}
+
+.wallet-detail {
+  min-height: 500px;
+  border-radius: 30px;
+  padding: 42px 42px;
+  background: rgba(255,237,183,0.92);
+  color: #1e1612;
+  box-shadow: 0 30px 76px rgba(0,0,0,0.18);
+}
+
+.detail-label {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 4px;
+  opacity: 0.48;
+}
+
+.detail-amount {
+  margin: 0 0 24px;
+  font-size: 64px;
+  font-weight: 750;
+  line-height: 0.95;
+  letter-spacing: 1px;
+}
+
+.detail-copy {
+  margin: 0 0 38px;
+  max-width: 420px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.45;
+  color: rgba(30,22,18,0.66);
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  padding: 15px 0;
+  border-top: 1px solid rgba(30,22,18,0.14);
+}
+
+.detail-item-title {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+.detail-item-meta {
+  display: block;
+  margin-top: 7px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(30,22,18,0.55);
+}
+
+.detail-item-value {
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.w { color: #ffffff; font-weight: 700; }
+
+/* ── scroll hint ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #ffedb7;
+  opacity: 0.4;
+  white-space: nowrap;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ── comments section ── */
+.comments-section {
+  padding: 80px 140px 120px;
+  max-width: 900px;
+}
+
+.comments-heading {
+  margin: 0 0 56px 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #ffedb7;
+  opacity: 0.45;
+}
+
+.comment-card {
+  margin-bottom: 52px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(255,237,183,0.15);
+}
+
+.comment-card:last-child {
+  border-bottom: none;
+}
+
+.comment-story {
+  margin: 0 0 14px 0;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.comment-story.friendship { color: #d4b840; }
+.comment-story.love       { color: #e0889a; }
+.comment-story.family     { color: #70a8cc; }
+.comment-story.work       { color: #b090d8; }
+
+.comment-text {
+  margin: 0 0 16px 0;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.6;
+  color: #ffedb7;
+}
+
+.comment-from {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #ffedb7;
+  opacity: 0.35;
+}
+
+/* ── footer ticker ── */
+.footer {
+  position: fixed;
+  right: 0; top: 0;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 300;
+}
+.ticker-track {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: #ffedb7;
+  font-size: 42px;
+  letter-spacing: 2px;
+  animation: scrollDown 18s linear infinite;
+}
+@keyframes scrollDown {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0%); }
+}

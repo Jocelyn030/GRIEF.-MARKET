@@ -1,0 +1,257 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #756766;
+  font-family: "Bitcount Prop Double", monospace;
+  color: #ffedb7;
+  cursor: none;
+}
+
+#cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 80px; height: 80px;
+  pointer-events: none;
+  z-index: 9999;
+}
+#cursor svg { width: 100%; height: 100%; filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.4)); }
+
+/* ── nav ── */
+.nav {
+  position: fixed;
+  top: 20px; left: 28px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  display: flex; gap: 10px; align-items: center;
+  z-index: 300;
+}
+.nav a { color: #ffedb7; text-decoration: none; font-weight: 400; }
+.nav a.active { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── sign-in view ── */
+.signin-center {
+  position: absolute;
+  top: 50%;
+  left: 140px;
+  transform: translateY(-50%);
+}
+
+.signin-eyebrow {
+  margin: 0 0 12px;
+  font-size: 16px;
+  letter-spacing: 4px;
+  opacity: 0.45;
+  text-transform: uppercase;
+}
+
+.signin-heading {
+  margin: 0 0 56px;
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: 1px;
+  color: #ffedb7;
+  text-transform: uppercase;
+}
+
+.signin-form {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.signin-form input {
+  width: 340px;
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid rgba(255,237,183,0.4);
+  padding: 12px 0 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 28px;
+  color: #ffedb7;
+  outline: none;
+  cursor: none;
+  transition: border-color 0.2s ease;
+}
+.signin-form input::placeholder { color: rgba(255,237,183,0.3); }
+.signin-form input:focus { border-bottom-color: #ffedb7; }
+
+.signin-form button {
+  background: none;
+  border: 1.5px solid rgba(255,237,183,0.45);
+  border-radius: 99px;
+  padding: 12px 28px;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #ffedb7;
+  cursor: none;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.signin-form button:hover { background: rgba(255,237,183,0.1); border-color: #ffedb7; }
+
+.signin-note {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #ffedb7;
+  opacity: 0.38;
+}
+
+/* ── account dashboard ── */
+.account-view {
+  padding: 120px 140px 100px;
+  max-width: 820px;
+}
+
+.account-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.account-eyebrow {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 4px;
+  opacity: 0.4;
+  text-transform: uppercase;
+}
+
+.account-name {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.account-coins {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.account-coins-num {
+  font-size: 40px;
+  font-weight: 700;
+  color: #ffe333;
+  text-shadow: 0 0 16px rgba(255,220,0,0.35);
+}
+
+.account-coins-label {
+  font-size: 13px;
+  letter-spacing: 3px;
+  opacity: 0.4;
+  text-transform: uppercase;
+}
+
+.activity-divider {
+  height: 1px;
+  background: rgba(255,237,183,0.18);
+  margin-bottom: 32px;
+}
+
+.activity-heading {
+  margin: 0 0 28px;
+  font-size: 13px;
+  letter-spacing: 4px;
+  opacity: 0.4;
+  text-transform: uppercase;
+}
+
+/* ── activity list ── */
+.activity-list {
+  list-style: none;
+  margin: 0 0 60px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,237,183,0.1);
+  gap: 24px;
+}
+
+.activity-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.activity-action {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #ffedb7;
+}
+
+.activity-meta {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #ffedb7;
+  opacity: 0.45;
+}
+
+.activity-coin {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.activity-coin.earn  { color: #ffe333; }
+.activity-coin.spend { color: rgba(255,237,183,0.45); }
+
+/* ── sign out ── */
+.signout-btn {
+  background: none;
+  border: none;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #ffedb7;
+  opacity: 0.3;
+  cursor: none;
+  text-transform: uppercase;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+.signout-btn:hover { opacity: 0.7; }
+
+/* ── footer ticker ── */
+.footer {
+  position: fixed;
+  right: 0; top: 0;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 300;
+}
+.ticker-track {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: #ffedb7;
+  font-size: 42px;
+  letter-spacing: 2px;
+  animation: scrollDown 18s linear infinite;
+}
+@keyframes scrollDown {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0%); }
+}

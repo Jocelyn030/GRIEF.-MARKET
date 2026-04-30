@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIEF.MARKET — sell</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Double:wght@100..900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="sell.css" />
+</head>
+
+<body>
+  <main class="page">
+
+    <nav class="nav">
+      <a href="index.html">GRIEF.MARKET</a>
+      <span>·</span>
+      <a href="market.html">market</a>
+      <span>·</span>
+      <a class="active" href="sell.html">sell</a>
+      <span>·</span>
+      <a id="wallet-nav" href="wallet.html">wallet</a>
+      <span>·</span>
+      <a href="signin.html">account</a>
+      <span>·</span>
+    </nav>
+
+    <section class="sell-layout">
+
+      <div class="sell-intro">
+        <p class="intro-text">
+          a space for things<br>
+          too <span class="w">heavy</span> to say.<br>
+          <span class="w">share</span> yours here —<br>
+          lighten the weight,<br>
+          earn <span class="w">coins</span>.
+        </p>
+        <p class="intro-sub">
+          pick a category.<br>
+          write your story.<br>
+          let it go.
+        </p>
+      </div>
+
+      <div class="paper" id="sell-paper">
+        <div class="paper-colors">
+          <button class="paper-color yellow" data-color="friendship" title="Friendship"></button>
+          <button class="paper-color pink"   data-color="love"       title="Love"></button>
+          <button class="paper-color blue"   data-color="family"     title="Family"></button>
+          <button class="paper-color purple" data-color="work"       title="Work"></button>
+        </div>
+        <textarea id="sell-textarea" class="paper-textarea" placeholder="write your story here..."></textarea>
+        <button id="sell-done" class="paper-done">done →</button>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <div class="ticker-track">
+        <span>find something to read · offer something of yours · </span>
+        <span aria-hidden="true">find something to read · offer something of yours · </span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="sell.js"></script>
+</body>
+</html>

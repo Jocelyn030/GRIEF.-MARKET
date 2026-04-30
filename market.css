@@ -1,0 +1,652 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #756766;
+  font-family: "Bitcount Prop Double", monospace;
+  color: #ffedb7;
+  cursor: none;
+}
+
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#cursor svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.4));
+}
+
+/* ── nav ── */
+.nav {
+  position: fixed;
+  top: 20px;
+  left: 28px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 300;
+}
+
+.nav a {
+  color: #ffedb7;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.nav a.active {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── dots ── */
+.dots {
+  position: fixed;
+  left: clamp(72px, 7vw, 112px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 300;
+}
+
+.dot {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.dot:hover { transform: scale(1.2); }
+
+.dot.dot-active {
+  outline-color: #ffedb7;
+  outline-offset: 4px;
+}
+
+.yellow { background: #f0cc6c; }
+.pink   { background: #e08c96; }
+.blue   { background: #7abcc8; }
+.purple { background: #a888c4; }
+
+/* ── stack scene ── */
+.folder-scroll {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* 3D perspective for flip effect */
+  perspective: 1600px;
+  perspective-origin: 780px 15%;
+}
+
+/* ── each folder card ── */
+.folder-item {
+  position: absolute;
+  left: 50%;
+  top: clamp(288px, 34vh, 335px);
+  width: clamp(900px, 76vw, 1140px);
+  height: clamp(520px, 61vh, 650px);
+  margin-left: calc(clamp(900px, 76vw, 1140px) / -2);
+  /* macOS shape: flat top-left (tab sits there), rounded everywhere else */
+  border-radius: 0 38px 38px 38px;
+
+  transform-origin: top center;
+  transition:
+    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   0.4s ease,
+    box-shadow 0.22s ease;
+  will-change: transform, opacity;
+}
+
+/* hover lift shadow */
+.folder-item:hover {
+  box-shadow: 0 22px 52px rgba(0,0,0,0.18), 0 8px 20px rgba(0,0,0,0.10) !important;
+}
+
+/* folder tab — same color as body, rounded top only */
+.folder-item::before {
+  content: "";
+  position: absolute;
+  top: -68px;
+  left: 0;
+  width: 360px;
+  height: 76px;
+  border-radius: 20px 20px 0 0;
+}
+
+/* ── folder label ── */
+.folder-label {
+  position: absolute;
+  top: -68px;
+  left: 0;
+  width: 360px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 39px;
+  font-weight: 650;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.yellow-folder .folder-label { color: #786010; }
+.pink-folder   .folder-label { color: #8a3050; }
+.blue-folder   .folder-label { color: #205080; }
+.purple-folder .folder-label { color: #4a3488; }
+
+.yellow-folder {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 18%, rgba(0,0,0,0.035) 100%),
+    repeating-linear-gradient(90deg, #f5f0b0 0 86px, #fff7d8 86px 158px);
+  box-shadow: inset 0 10px 22px rgba(255,255,255,0.22), 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+}
+.yellow-folder::before {
+  background: linear-gradient(180deg, #f3ef96 0%, #ece880 100%);
+}
+
+.pink-folder {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 18%, rgba(0,0,0,0.035) 100%),
+    repeating-linear-gradient(90deg, #f5ccd8 0 86px, #fff1f4 86px 158px);
+  box-shadow: inset 0 10px 22px rgba(255,255,255,0.22), 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+}
+.pink-folder::before {
+  background: linear-gradient(180deg, #f5c0d0 0%, #f0b4c8 100%);
+}
+
+.blue-folder {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.24), rgba(255,255,255,0) 18%, rgba(0,0,0,0.035) 100%),
+    repeating-linear-gradient(90deg, #c0d8f0 0 86px, #f4fbff 86px 158px);
+  box-shadow: inset 0 10px 22px rgba(255,255,255,0.24), 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+}
+.blue-folder::before {
+  background: linear-gradient(180deg, #b8d5f4 0%, #a8c8ec 100%);
+}
+
+.purple-folder {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 18%, rgba(0,0,0,0.035) 100%),
+    repeating-linear-gradient(90deg, #d0c0e8 0 86px, #f6f0ff 86px 158px);
+  box-shadow: inset 0 10px 22px rgba(255,255,255,0.22), 0 4px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+}
+.purple-folder::before {
+  background: linear-gradient(180deg, #cab4e8 0%, #c0a8e0 100%);
+}
+
+/* ── canvas overlay ── */
+.canvas-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  width: 82vw;
+  height: 78vh;
+  border-radius: 50px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 150;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.canvas-overlay.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: all;
+}
+
+.canvas-overlay.color-friendship { background: #fdfce0; }
+.canvas-overlay.color-love       { background: #fde8f0; }
+.canvas-overlay.color-family     { background: #e4f0fa; }
+.canvas-overlay.color-work       { background: #eee8fa; }
+
+/* canvas content */
+.canvas-content {
+  position: absolute;
+  inset: 0;
+  padding: 80px 64px 60px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.15) transparent;
+}
+
+.canvas-content::-webkit-scrollbar {
+  width: 5px;
+}
+.canvas-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.canvas-content::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 99px;
+}
+
+.canvas-category {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  opacity: 0.6;
+}
+
+.canvas-title {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.canvas-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.canvas-item a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 20px 0;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.canvas-item a:hover { opacity: 1; }
+
+.read-more {
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  letter-spacing: 1px;
+}
+
+.canvas-item a:hover .read-more { opacity: 1; }
+
+/* text colors per category */
+.canvas-overlay.color-friendship .canvas-category,
+.canvas-overlay.color-friendship .canvas-title { color: #7a6208; }
+
+.canvas-overlay.color-love       .canvas-category,
+.canvas-overlay.color-love       .canvas-title { color: #8c3858; }
+
+.canvas-overlay.color-family     .canvas-category,
+.canvas-overlay.color-family     .canvas-title { color: #245880; }
+
+.canvas-overlay.color-work       .canvas-category,
+.canvas-overlay.color-work       .canvas-title { color: #503890; }
+
+/* ── canvas CTA ── */
+.canvas-cta {
+  margin-top: 48px;
+}
+
+/* free state: show the link, hide the coin */
+.canvas-overlay:not(.state-coin) .cta-free { display: inline-block; }
+.canvas-overlay:not(.state-coin) .cta-coin { display: none; }
+
+/* coin state: hide the link, show the coin prompt */
+.canvas-overlay.state-coin .cta-free { display: none; }
+.canvas-overlay.state-coin .cta-coin { display: inline-flex; align-items: center; gap: 10px; }
+
+.cta-free {
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 3px;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.cta-free:hover { opacity: 1; }
+
+.cta-coin {
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 22px;
+  letter-spacing: 1px;
+  font-weight: 400;
+  opacity: 0.55;
+  cursor: none;
+  transition: opacity 0.2s ease;
+}
+
+.cta-coin:hover { opacity: 0.85; }
+
+.cta-coin::before {
+  content: "◎";
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+.canvas-overlay.color-friendship .cta-free,
+.canvas-overlay.color-friendship .cta-coin { color: #b08820; }
+
+.canvas-overlay.color-love .cta-free,
+.canvas-overlay.color-love .cta-coin { color: #b05060; }
+
+.canvas-overlay.color-family .cta-free,
+.canvas-overlay.color-family .cta-coin { color: #2a7890; }
+
+.canvas-overlay.color-work .cta-free,
+.canvas-overlay.color-work .cta-coin { color: #6a4090; }
+
+/* ── story text ── */
+.canvas-story {
+  display: none;
+  margin-top: 40px;
+}
+
+.canvas-overlay.state-reading .canvas-story { display: block; }
+.canvas-overlay.state-reading .canvas-cta   { display: none; }
+
+.canvas-story p {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.8;
+  letter-spacing: 0.2px;
+  margin: 0 0 22px 0;
+  opacity: 0.85;
+  max-width: 820px;
+}
+
+.canvas-overlay.color-friendship .canvas-story p { color: #b08820; }
+.canvas-overlay.color-love       .canvas-story p { color: #b05060; }
+.canvas-overlay.color-family     .canvas-story p { color: #2a7890; }
+.canvas-overlay.color-work       .canvas-story p { color: #6a4090; }
+
+/* ── comment trigger (bottom of story) ── */
+.comment-trigger {
+  display: none;
+  margin-top: 52px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 3px 0;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  cursor: none;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.comment-trigger:hover { opacity: 1; }
+.canvas-overlay.state-reading .comment-trigger { display: inline-block; }
+
+.canvas-overlay.color-friendship .comment-trigger { color: #b08820; }
+.canvas-overlay.color-love       .comment-trigger { color: #b05060; }
+.canvas-overlay.color-family     .comment-trigger { color: #2a7890; }
+.canvas-overlay.color-work       .comment-trigger { color: #6a4090; }
+
+/* ── payment panel ── */
+.pay-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%) scale(0.9);
+  width: 420px;
+  background: #1e1612;
+  border-radius: 28px;
+  padding: 48px 52px;
+  z-index: 250;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.45);
+}
+
+.pay-panel.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: all;
+}
+
+.pay-label {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #ffedb7;
+  opacity: 0.45;
+}
+
+.pay-story-name {
+  margin: 0 0 40px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffedb7;
+  line-height: 1.2;
+}
+
+.pay-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,237,183,0.12);
+}
+
+.pay-key {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #ffedb7;
+  opacity: 0.45;
+}
+
+.pay-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffe333;
+}
+
+.pay-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.pay-confirm {
+  flex: 1;
+  background: #ffe333;
+  color: #1e1612;
+  border: none;
+  border-radius: 99px;
+  padding: 14px 0;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: none;
+  transition: opacity 0.2s ease;
+}
+
+.pay-confirm:hover { opacity: 0.85; }
+
+.pay-confirm:disabled {
+  background: rgba(255,237,183,0.15);
+  color: rgba(255,237,183,0.3);
+}
+
+.pay-cancel {
+  background: none;
+  border: 1px solid rgba(255,237,183,0.2);
+  border-radius: 99px;
+  padding: 14px 28px;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: rgba(255,237,183,0.4);
+  cursor: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pay-cancel:hover {
+  color: #ffedb7;
+  border-color: rgba(255,237,183,0.5);
+}
+
+.pay-broke {
+  display: none;
+  margin: 24px 0 0;
+  font-size: 15px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  color: #ffedb7;
+  opacity: 0.45;
+  text-align: center;
+}
+
+.pay-panel.broke .pay-broke    { display: block; }
+.pay-panel.broke .pay-confirm  { display: none; }
+
+/* ── comment panel (floating white sheet) ── */
+.comment-panel {
+  position: fixed;
+  top: 18vh;
+  right: 4vw;
+  width: 42vw;
+  height: 62vh;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.18);
+  padding: 44px 48px 40px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateX(32px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.comment-panel.visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+}
+
+.comment-panel-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #3a3a3a;
+  resize: none;
+  background: transparent;
+}
+
+.comment-panel-input::placeholder { color: #ccc; }
+
+.comment-done {
+  align-self: flex-end;
+  background: #1a1a1a;
+  color: #ffedb7;
+  border: none;
+  border-radius: 99px;
+  padding: 12px 32px;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: none;
+  transition: opacity 0.2s ease;
+}
+.comment-done:hover { opacity: 0.75; }
+
+/* ── flying coins ── */
+.flying-coin {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  line-height: 72px;
+  text-align: center;
+  font-size: 56px;
+  color: #ffe333;
+  text-shadow: 0 0 18px #ffe333, 0 0 36px rgba(255,220,0,0.6);
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.canvas-close {
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  z-index: 10;
+  background: none;
+  border: none;
+  font-family: "Bitcount Prop Double", monospace;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: rgba(0,0,0,0.35);
+  cursor: none;
+  transition: color 0.2s ease;
+}
+
+.canvas-close:hover { color: rgba(0,0,0,0.7); }
+
+/* ── footer: single vertical ticker ── */
+.footer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 300;
+}
+
+.ticker-track {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: #ffedb7;
+  font-size: 42px;
+  letter-spacing: 2px;
+  animation: scrollDown 18s linear infinite;
+}
+
+@keyframes scrollDown {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0%);   }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIEF.MARKET — market</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Double:wght@100..900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="market.css" />
+</head>
+
+<body>
+  <main class="page">
+
+    <nav class="nav">
+      <a href="index.html">GRIEF.MARKET</a>
+      <span>·</span>
+      <a class="active" href="market.html">market</a>
+      <span>·</span>
+      <a href="sell.html">sell</a>
+      <span>·</span>
+      <a id="wallet-nav" href="wallet.html">wallet</a>
+      <span>·</span>
+      <a href="signin.html">account</a>
+      <span>·</span>
+    </nav>
+
+    <aside class="dots">
+      <button class="dot yellow" data-target="friendship"></button>
+      <button class="dot pink"   data-target="love"></button>
+      <button class="dot blue"   data-target="family"></button>
+      <button class="dot purple" data-target="work"></button>
+    </aside>
+
+    <section class="folder-scroll">
+
+      <div class="folder-item yellow-folder" data-color="friendship" data-item="The Slow Fade"><span class="folder-label">FRIENDSHIP</span></div>
+      <div class="folder-item yellow-folder" data-color="friendship" data-item="Only When Needed"><span class="folder-label">FRIENDSHIP</span></div>
+      <div class="folder-item yellow-folder" data-color="friendship" data-item="Behind My Back"><span class="folder-label">FRIENDSHIP</span></div>
+
+      <div class="folder-item pink-folder"   data-color="love" data-item="Replaced Too Soon"><span class="folder-label">LOVE</span></div>
+      <div class="folder-item pink-folder"   data-color="love" data-item="You're Overthinking"><span class="folder-label">LOVE</span></div>
+      <div class="folder-item pink-folder"   data-color="love" data-item="Empty Promises"><span class="folder-label">LOVE</span></div>
+
+      <div class="folder-item blue-folder"   data-color="family" data-item="They Don't Get It"><span class="folder-label">FAMILY</span></div>
+      <div class="folder-item blue-folder"   data-color="family" data-item="Never Enough"><span class="folder-label">FAMILY</span></div>
+      <div class="folder-item blue-folder"   data-color="family" data-item="Distant Care"><span class="folder-label">FAMILY</span></div>
+
+      <div class="folder-item purple-folder" data-color="work" data-item="Invisible Effort"><span class="folder-label">WORK</span></div>
+      <div class="folder-item purple-folder" data-color="work" data-item="Always Overlooked"><span class="folder-label">WORK</span></div>
+      <div class="folder-item purple-folder" data-color="work" data-item="Quiet Burnout"><span class="folder-label">WORK</span></div>
+
+    </section>
+
+    <div id="canvas-overlay" class="canvas-overlay">
+      <button id="canvas-close" class="canvas-close">← back</button>
+      <div class="canvas-content">
+        <p class="canvas-category"></p>
+        <h2 class="canvas-title"></h2>
+        <div class="canvas-cta">
+          <a class="cta-free" href="#">click to read more →</a>
+          <span class="cta-coin">use a coin to read more</span>
+        </div>
+        <div class="canvas-story"></div>
+        <button class="comment-trigger">leave a comment · earn a coin</button>
+      </div>
+    </div>
+
+    <div id="pay-panel" class="pay-panel">
+      <p class="pay-label">unlock this story</p>
+      <p class="pay-story-name" id="pay-story-name"></p>
+      <div class="pay-row">
+        <span class="pay-key">your balance</span>
+        <span class="pay-val" id="pay-balance">◎ 0</span>
+      </div>
+      <div class="pay-row">
+        <span class="pay-key">cost</span>
+        <span class="pay-val">◎ 1</span>
+      </div>
+      <div class="pay-actions">
+        <button id="pay-confirm" class="pay-confirm">pay ◎ 1</button>
+        <button id="pay-cancel"  class="pay-cancel">cancel</button>
+      </div>
+      <p id="pay-broke" class="pay-broke">not enough coins —<br>leave a comment in the market to earn more</p>
+    </div>
+
+    <div id="comment-panel" class="comment-panel">
+      <textarea id="comment-panel-input" class="comment-panel-input" placeholder="write something here..."></textarea>
+      <button id="comment-done" class="comment-done">done →</button>
+    </div>
+
+    <footer class="footer">
+      <div class="ticker-track">
+        <span>find something to read · offer something of yours · </span><span aria-hidden="true">find something to read · offer something of yours · </span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="market.js"></script>
+</body>
+</html>

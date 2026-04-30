@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIEF.MARKET — wallet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Double:wght@100..900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="wallet.css" />
+</head>
+
+<body>
+  <main class="page">
+
+    <nav class="nav">
+      <a href="index.html">GRIEF.MARKET</a>
+      <span>·</span>
+      <a href="market.html">market</a>
+      <span>·</span>
+      <a href="sell.html">sell</a>
+      <span>·</span>
+      <a class="active" href="wallet.html">wallet</a>
+      <span>·</span>
+      <a href="signin.html">account</a>
+      <span>·</span>
+    </nav>
+
+    <!-- ── Section 1: wallet overview (full viewport) ── -->
+    <section class="wallet-hero">
+      <div class="wallet-shell">
+
+        <div class="wallet-stage" aria-label="wallet summary">
+          <p class="wallet-kicker">wallet</p>
+
+          <div class="wallet-stack">
+            <div class="wallet-back"></div>
+
+            <button class="wallet-card balance" data-wallet-card="balance">
+              <span class="card-label">remaining</span>
+              <span class="card-value">◎ <span id="coin-count">0</span></span>
+            </button>
+
+            <button class="wallet-card spent" data-wallet-card="spent">
+              <span class="card-label">spent</span>
+              <span class="card-value">◎ <span id="coin-spent">0</span></span>
+            </button>
+
+            <button class="wallet-card received" data-wallet-card="received">
+              <span class="card-label">received</span>
+              <span class="card-value">◎ <span id="coin-received">0</span></span>
+            </button>
+
+            <div class="wallet-front">
+              <div class="wallet-stitches"></div>
+              <p class="pocket-stars">******</p>
+              <p class="pocket-label">grief balance</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="wallet-detail" aria-live="polite">
+          <p class="detail-label" id="detail-label">remaining coins</p>
+          <h1 class="detail-amount" id="detail-amount">◎ 0</h1>
+          <p class="detail-copy" id="detail-copy">coins you can still use to unlock stories in the market.</p>
+          <div class="detail-list" id="detail-list"></div>
+        </aside>
+
+      </div>
+
+      <div class="scroll-hint">scroll down · see what others said</div>
+    </section>
+
+    <!-- ── Section 2: replies received ── -->
+    <section class="comments-section">
+      <h2 class="comments-heading">replies to your stories</h2>
+
+      <div class="comment-card">
+        <p class="comment-story friendship">FRIENDSHIP · The Slow Fade</p>
+        <p class="comment-text">"I stopped texting first too. The silence still sits with me."</p>
+        <span class="comment-from">— anon</span>
+      </div>
+
+      <div class="comment-card">
+        <p class="comment-story love">LOVE · Replaced Too Soon</p>
+        <p class="comment-text">"You described exactly what I've been trying to explain to people for months. The casual way it ended is what kills you."</p>
+        <span class="comment-from">— anon</span>
+      </div>
+
+      <div class="comment-card">
+        <p class="comment-story family">FAMILY · They Don't Get It</p>
+        <p class="comment-text">"Mid-conversation I already knew. That line broke something in me."</p>
+        <span class="comment-from">— anon</span>
+      </div>
+
+      <div class="comment-card">
+        <p class="comment-story work">WORK · Quiet Burnout</p>
+        <p class="comment-text">"The nothing is scarier than the overwhelm. Thank you for naming it."</p>
+        <span class="comment-from">— anon</span>
+      </div>
+
+      <div class="comment-card">
+        <p class="comment-story family">FAMILY · Never Enough</p>
+        <p class="comment-text">"I still do it to myself automatically. I didn't know others did too."</p>
+        <span class="comment-from">— anon</span>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <div class="ticker-track">
+        <span>find something to read · offer something of yours · </span>
+        <span aria-hidden="true">find something to read · offer something of yours · </span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="wallet.js"></script>
+</body>
+</html>
